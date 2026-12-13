@@ -2,11 +2,11 @@
 
 ## Current step
 
-- Step: 0.2.0 adds `no_test` and `--require-tests`; installed locally for validation.
+- Step: 0.2.0 released on GitHub/PyPI; adds `no_test` and `--require-tests`.
 
 ## Latest domain check
 
-- [checks/latest.md](checks/latest.md) (2026-12-13T22:38:44+0900 pass)
+- [checks/latest.md](checks/latest.md) (2026-12-13T15:27:12Z pass)
 
 ## Workspace check
 

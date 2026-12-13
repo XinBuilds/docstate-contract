@@ -164,6 +164,51 @@ test = "v:scripts/bad.py"
         self.assertIn("boom", findings[0].message)
         self.assertEqual(check(bad, run_tests=False), [])
 
+    def test_require_tests_accepts_explicit_no_test_reason(self) -> None:
+        config = self._config(
+            f"""version = 1
+[roots]
+v = "."
+[[claims]]
+id = "c1"
+files = ["v:docs/good.md"]
+expect = "{EXPECT}"
+no_test = "phrase is checked directly; no behavior to execute"
+"""
+        )
+        self.assertEqual(check(config, require_tests=True), [])
+
+    def test_require_tests_reports_missing_test(self) -> None:
+        config = self._config(
+            f"""version = 1
+[roots]
+v = "."
+[[claims]]
+id = "c1"
+files = ["v:docs/good.md"]
+expect = "{EXPECT}"
+"""
+        )
+        findings = check(config, require_tests=True)
+        self.assertEqual([f.kind for f in findings], ["test-missing"])
+
+    def test_rejects_both_test_and_no_test(self) -> None:
+        (self.root / "scripts").mkdir(exist_ok=True)
+        (self.root / "scripts" / "ok.py").write_text("raise SystemExit(0)\n", encoding="utf-8")
+        with self.assertRaises(ContractError):
+            self._config(
+                f"""version = 1
+[roots]
+v = "."
+[[claims]]
+id = "c1"
+files = ["v:docs/good.md"]
+expect = "{EXPECT}"
+test = "v:scripts/ok.py"
+no_test = "both"
+"""
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

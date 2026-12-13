@@ -22,6 +22,7 @@ class Claim:
     severity: str
     test: Path | None = None
     test_display: str = ""
+    no_test: str | None = None
 
 
 @dataclass(frozen=True)
@@ -97,7 +98,7 @@ def load_config(path: str | Path) -> Config:
         where = f"claims[{index}]"
         if not isinstance(item, dict):
             raise ContractError(f"{where} must be a table")
-        unknown = set(item) - {"id", "files", "expect", "forbid", "severity", "test"}
+        unknown = set(item) - {"id", "files", "expect", "forbid", "severity", "test", "no_test"}
         if unknown:
             raise ContractError(f"{where} has unknown keys: {', '.join(sorted(unknown))}")
 
@@ -145,6 +146,11 @@ def load_config(path: str | Path) -> Config:
         test_path: Path | None = None
         test_display = ""
         test_ref = item.get("test")
+        no_test = item.get("no_test")
+        if no_test is not None and (not isinstance(no_test, str) or not no_test.strip()):
+            raise ContractError(f"{where}.no_test must be a non-empty string")
+        if test_ref is not None and no_test is not None:
+            raise ContractError(f"{where} cannot have both test and no_test")
         if test_ref is not None:
             if not isinstance(test_ref, str) or not test_ref:
                 raise ContractError(f"{where}.test must be a non-empty string")
@@ -172,6 +178,7 @@ def load_config(path: str | Path) -> Config:
                 severity=severity,
                 test=test_path,
                 test_display=test_display,
+                no_test=no_test.strip() if no_test is not None else None,
             )
         )
 

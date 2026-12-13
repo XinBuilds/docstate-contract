@@ -38,7 +38,7 @@ def _counts(findings: list[Finding]) -> dict[str, int]:
 def _check(args: argparse.Namespace) -> int:
     try:
         config = load_config(args.config)
-        findings = check(config, run_tests=not args.skip_tests)
+        findings = check(config, run_tests=not args.skip_tests, require_tests=args.require_tests)
     except ContractError as exc:
         if args.json:
             print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
@@ -94,6 +94,8 @@ def _list(args: argparse.Namespace) -> int:
             print(f"  file:   {display}")
         if claim.test is not None:
             print(f"  test:   {claim.test_display}")
+        elif claim.no_test:
+            print(f"  no-test: {claim.no_test}")
     return 0
 
 
@@ -111,6 +113,9 @@ def main(argv: list[str] | None = None) -> int:
     check_parser.add_argument("--json", action="store_true", help="machine-readable output")
     check_parser.add_argument(
         "--skip-tests", action="store_true", help="only check contract sentences; do not run bound tests"
+    )
+    check_parser.add_argument(
+        "--require-tests", action="store_true", help="require test or an explicit no_test reason for every claim"
     )
     check_parser.set_defaults(func=_check)
 

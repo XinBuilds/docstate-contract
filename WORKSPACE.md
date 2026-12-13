@@ -2,7 +2,7 @@
 
 ## Current step
 
-- Step: 0.1.0 released on GitHub/PyPI; repository committed.
+- Step: 0.2.0 adds `no_test` and `--require-tests`; installed locally for validation.
 
 ## Latest domain check
 
@@ -14,4 +14,4 @@
 
 ## Next action
 
-- One thing: add a new claim only when a real contract needs it; keep `python3 -m unittest discover -s tests -t .` green.
+- One thing: add `no_test` to claims without behavior tests, then keep `python3 -m unittest discover -s tests -t .` green.

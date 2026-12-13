@@ -74,7 +74,7 @@ def _run_test(claim) -> Finding | None:
     )
 
 
-def check(config: Config, *, run_tests: bool = True) -> list[Finding]:
+def check(config: Config, *, run_tests: bool = True, require_tests: bool = False) -> list[Finding]:
     findings: list[Finding] = []
     for claim in config.claims:
         for display, path in zip(claim.displays, claim.files):
@@ -113,4 +113,15 @@ def check(config: Config, *, run_tests: bool = True) -> list[Finding]:
             failure = _run_test(claim)
             if failure is not None:
                 findings.append(failure)
+        if require_tests and claim.test is None and not claim.no_test:
+            findings.append(
+                Finding(
+                    claim=claim.id,
+                    kind="test-missing",
+                    path=claim.displays[0],
+                    line=0,
+                    severity="error",
+                    message="no behavior test; add test or an explicit no_test reason",
+                )
+            )
     return findings

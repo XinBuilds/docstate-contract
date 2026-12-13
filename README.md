@@ -55,6 +55,7 @@ severity = "error"
 - `expect`：目标文件必须包含的契约句；每份文件至少命中一次。
 - `forbid`：可选；出现即报，带行号。
 - `test`：可选；`根名:相对路径` 指向一个 Python 文件。`check` 会用当前解释器运行它（cwd 为测试文件所在目录，超时 300 秒）；非 0 退出记 `test-failed`。
+- `no_test`：可选；没有行为测试时写一句理由。`check --require-tests` 要求每条 claim 至少有 `test` 或 `no_test` 之一；两者不能同时出现。
 - `severity`：`error`（默认）或 `warn`；`--strict` 时 warn 也算失败。
 
 `test` 是契约与代码之间的闭环：没有它，契约句只能证明“文档彼此一致”，不能证明“文档与代码一致”。
@@ -83,6 +84,7 @@ external:projects/local-agent-team/constitution.md:25: claim[sign-file-base]: mi
 pip install docstate-contract
 docstate-contract check --config path/to/contracts.toml --strict
 docstate-contract check --config path/to/contracts.toml --skip-tests   # 只查文档
+docstate-contract check --config path/to/contracts.toml --require-tests # 每条 claim 必须有 test 或 no_test
 ```
 
 不装也能跑：

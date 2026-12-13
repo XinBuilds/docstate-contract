@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docstate-contract"
+version = "0.1.0"
+description = "Check declared contract sentences across vault and external documents"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "The docstate authors" }]
+keywords = ["contracts", "documentation", "drift", "docstate"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/XinBuilds/docstate-contract"
+Repository = "https://github.com/XinBuilds/docstate-contract"
+Issues = "https://github.com/XinBuilds/docstate-contract/issues"
+
+[project.scripts]
+docstate-contract = "docstate_contract.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["docstate_contract*"]

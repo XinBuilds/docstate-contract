@@ -2,7 +2,7 @@
 
 ## Current step
 
-- Step: 0.1.0 implemented locally; 7 tests pass; repository not committed yet.
+- Step: 0.1.0 released on GitHub/PyPI; repository committed.
 
 ## Latest domain check
 
@@ -14,4 +14,4 @@
 
 ## Next action
 
-- One thing: commit the initial repository, then tag and publish 0.1.0.
+- One thing: add a new claim only when a real contract needs it; keep `python3 -m unittest discover -s tests -t .` green.

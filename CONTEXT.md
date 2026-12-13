@@ -30,14 +30,14 @@
 - 检查：退出 0。
 - 来源：README「测试」。
 
-## S4 初始提交 / 发布
+## S4 维护 / 下一版
 
-- 输入：仓库文件、`pyproject.toml`、README。
-- 不要读：其他项目。
-- 做什么：完成初始 git 提交；打 v0.1.0 tag；发布 PyPI。
-- 产出：已提交仓库 + 0.1.0 release。
-- 检查：unittest 7/7；worktree 干净；包可安装。
-- 来源：WORKSPACE.md「Next action」、`pyproject.toml`。
+- 输入：真实项目里重复出现的契约句、`contracts.toml` 示例、README。
+- 不要读：目标项目业务源码（除非 claim 的 `test` 指向它）。
+- 做什么：只有真实契约需要时才加 claim；保持测试绿；需要发版时走 build/twine。
+- 产出：新 claim / 下一版。
+- 检查：`python3 -m unittest discover -s tests -t .` 7/7；新 claim 有 expect/forbid 示例。
+- 来源：WORKSPACE.md「Next action」、README「配置」。
 
 ## 说明
 
